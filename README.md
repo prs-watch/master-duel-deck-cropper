@@ -1,20 +1,50 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Master Duel Deck Cropper
 
-# Run and deploy your AI Studio app
+Yu-Gi-Oh! Master Duel のデッキ画面スクリーンショットから、デッキ部分を自動で切り抜く Web ツール。
 
-This contains everything you need to run your app locally.
+## 機能
 
-View your app in AI Studio: https://ai.studio/apps/99dd83ee-0f5b-47af-bf1a-8f39ed1f65f0
+- 画像のドラッグ&ドロップ / Ctrl+V 貼り付けに対応
+- 16:9・21:9・16:10・4:3 のアスペクト比プリセット
+- スライダーで切り抜き位置・サイズを微調整
+- シャープニング処理で高品質出力
+- リアルタイムプレビュー（元画像 / 切り抜き結果）
+- 日本語 / 英語 UI 切り替え
+- PNG 形式でダウンロード
 
-## Run Locally
+## 技術スタック
 
-**Prerequisites:**  Node.js
+- React 19 / TypeScript / Vite
+- Tailwind CSS 4 / Motion (Framer Motion) / Lucide React
 
+## セットアップ
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+### 前提条件
+
+Node.js
+
+### 手順
+
+```bash
+npm install
+npm run dev   # → http://localhost:3000
+```
+
+## スクリプト一覧
+
+| コマンド | 説明 |
+|---|---|
+| `npm run dev` | 開発サーバー起動 |
+| `npm run build` | 本番ビルド |
+| `npm run preview` | ビルド結果プレビュー |
+| `npm run lint` | 型チェック (`tsc --noEmit`) |
+| `npm run clean` | `dist/` 削除 |
+
+## 環境変数（任意）
+
+`.env.local` を作成し以下を設定:
+
+```
+GEMINI_API_KEY=your_key
+APP_URL=your_url
+```

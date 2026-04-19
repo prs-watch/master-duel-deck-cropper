@@ -1,0 +1,6 @@
+{
+  "name": "Master Duel Deck Cropper",
+  "description": "遊戯王マスターデュエルのスクリーンショットからデッキ部分を自動的に切り出すツールです。解像度アップ機能も搭載。",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

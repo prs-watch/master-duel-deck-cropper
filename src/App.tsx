@@ -93,7 +93,7 @@ const i18n = {
   }
 };
 
-const SHARPEN_S = 0.4;
+const SHARPEN_S = 0.1;
 const SHARPEN_KERNEL = [
    0,          -SHARPEN_S,            0,
   -SHARPEN_S,  1 + SHARPEN_S * 4,  -SHARPEN_S,
@@ -145,6 +145,8 @@ export default function App() {
           canvas.width = cropW;
           canvas.height = cropH;
 
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
           ctx.drawImage(img, cropX, cropY, cropW, cropH, 0, 0, canvas.width, canvas.height);
 
           const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
@@ -488,7 +490,7 @@ export default function App() {
                   src={croppedImage || ''} 
                   alt={t.cropResult} 
                   className="w-full h-auto shadow-inner"
-                  style={{ imageRendering: 'pixelated' }}
+                  style={{ imageRendering: 'auto' }}
                   referrerPolicy="no-referrer"
                 />
               </motion.div>
